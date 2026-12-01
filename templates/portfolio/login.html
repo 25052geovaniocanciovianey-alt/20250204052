@@ -1,0 +1,130 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Geovanio Cancio</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #061426, #0b2745);
+            color: white;
+        }
+
+        .login-box {
+            width: 90%;
+            max-width: 420px;
+            padding: 40px;
+            background: #10243d;
+            border: 1px solid #168fe5;
+            border-radius: 15px;
+            box-shadow: 0 0 25px rgba(0, 145, 255, .2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #36b8ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #b8c9dc;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-bottom: 20px;
+            border: 1px solid #31516f;
+            border-radius: 7px;
+            background: #07182b;
+            color: white;
+        }
+
+        button {
+            width: 100%;
+            padding: 13px;
+            background: #168fe5;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0874c4;
+        }
+
+        .error {
+            color: #ff8585;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .back {
+            display: block;
+            text-align: center;
+            margin-top: 22px;
+            color: #36b8ff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+    <h1>Welcome Back</h1>
+
+    <p class="subtitle">Login to Portfolio Admin</p>
+
+    {% if form.errors %}
+        <p class="error">
+            Username ka Password sala. Favor koko fali.
+        </p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <label>Username</label>
+        <input type="text" name="username"
+               placeholder="Enter username" required>
+
+        <label>Password</label>
+        <input type="password" name="password"
+               placeholder="Enter password" required>
+
+        <button type="submit">LOGIN</button>
+    </form>
+
+    <a href="{% url 'home' %}" class="back">
+        ← Back to Portfolio
+    </a>
+
+</div>
+
+</body>
+</html>
